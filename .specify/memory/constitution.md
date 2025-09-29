@@ -1,50 +1,62 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# QdrantTest Constitution
+<!-- Two-app architecture for Qdrant hybrid vector operations -->
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Dual Application Architecture
+The project consists of exactly two specialized applications:
+1. **Collection Creator App** - Creates collections with dense and sparse named vectors, handles initial data upserting
+2. **Hybrid Search App** - Adds new vectors to existing collections and performs hybrid searches combining dense and sparse vectors
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Named Vector Specialization  
+All applications must work exclusively with Qdrant's named vector feature, supporting both dense and sparse vector types within the same collection. Each vector type must be properly named and configured for optimal hybrid search performance.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+## Application Requirements
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### Collection Creator App
+- Create collections with named dense and sparse vector configurations
+- Define proper vector dimensions and distance metrics for each named vector
+- Implement batch upsert operations for initial dataset population
+- Provide collection schema validation and metadata management
+- Support configurable indexing options for both vector types
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### Hybrid Search App
+- Add new vectors (both dense and sparse) to existing named vector collections
+- Implement hybrid search combining dense semantic similarity with sparse keyword matching
+- Support weighted search results from multiple named vectors
+- Provide configurable result ranking and fusion algorithms
+- Enable real-time vector addition without collection recreation
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Technical Standards
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### Development Stack
+- Python with qdrant-client library as the primary development stack
+- Support for both embedded Qdrant and standalone server connections
+- Implement proper error handling for connection failures and vector operations
+- Include comprehensive logging for debugging hybrid search operations
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### Local Development Focus
+- Applications must run locally without external dependencies beyond Qdrant server
+- Provide clear configuration for local development environments
+- Enable testing with sample datasets containing both dense and sparse vectors
+- Support development with mock hybrid search scenarios
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Development Workflow
+
+### Implementation Standards
+- Each app must be independently deployable and testable
+- Support both synchronous and asynchronous operations where beneficial
+- Implement proper separation of concerns between collection management and search operations
+- Provide clear APIs for inter-app communication when needed
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+Constitution supersedes all other development practices. All implementations must demonstrate:
+1. **Collection Creator App**: Successful named vector collection creation and batch upsert capability
+2. **Hybrid Search App**: Working vector addition and functional hybrid search with relevant results
+3. Both apps must work with the same collection schema and named vector structure
+4. Local deployment and testing capability for both applications
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+Complexity must be justified by hybrid search performance requirements or named vector functionality.
+
+**Version**: 1.1.0 | **Ratified**: 2025-01-27 | **Last Amended**: 2025-01-27
